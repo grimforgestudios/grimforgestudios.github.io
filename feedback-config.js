@@ -1,7 +1,7 @@
 // GRIMFORGE PLAYER FEEDBACK SYSTEM
-// Only the public form ID belongs here. Never paste credentials.
+// Public Form Access Key only. Never paste credentials.
 const GF_CONFIG = {
-  service: {provider: 'formspree', formId: '', timeout: 15000},
+  service: {provider: 'web3forms', accessKey: 'be01d99f-acc4-4b50-ac60-ca6d23c98a6c', timeout: 15000},
   languages: ['es','en'],
   games: [
     {id:'orbit',title:['ANOMATTER: ORBIT','ANOMATTER: ORBIT'],tag:'ANOMATTER: ORBIT',platforms:['android','other']},

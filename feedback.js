@@ -1,11 +1,12 @@
-function gfStart(config,send,requested,preview=false){
+function gfStart(config,send,requested){
  const form=document.getElementById('feedback');if(!form)return;
  const f=form.elements,by=id=>document.getElementById(id);
  const lang=document.documentElement.lang,idx=config.languages.indexOf(lang),L=(a,b)=>idx===0?a:b;
  const responses={
+   configuration:L('El proveedor rechazó la configuración. Usa el correo de soporte.','The provider rejected the configuration. Please use the support email.'),
    offline:L('Formulario pendiente de configuración. Puedes escribirnos por correo.','The form is not configured yet. You can email us instead.'),
    pending:L('Enviando…','Sending…'),
-   ok:L('Formspree confirmó la recepción del mensaje. Gracias por escribirnos.','Formspree confirmed receipt of your message. Thank you.'),
+   ok:L('Web3Forms confirmó la recepción del mensaje. Gracias por escribirnos.','Web3Forms confirmed receipt of your message. Thank you.'),
    service:L('El servicio no confirmó la recepción. Conservamos tu texto en esta página.','The service did not confirm receipt. Your message is still on this page.'),
    limit:L('Se alcanzó el límite de envíos. Inténtalo más tarde o usa el correo.','Submission limit reached. Try later or use email.'),
    network:L('Se interrumpió la conexión. No pudimos confirmar la recepción. Comprueba tu conexión antes de volver a intentarlo.','Connection interrupted. We could not confirm receipt. Check your connection before retrying.'),
@@ -39,7 +40,7 @@ function gfStart(config,send,requested,preview=false){
  let busy=false,accepted='',retry=0;
  function say(k){
    status.dataset.state=k;
-   status.textContent=k?(preview?L('Simulación · ','Simulation · '):'')+(preview&&k==='ok'?L('Prueba completada. No se envió ningún mensaje.','Test complete. No message was sent.'):responses[k]):'';
+   status.textContent=k?responses[k]:'';
  }
  function clear(el){el.removeAttribute('aria-invalid');const err=by(el.id+'Error');if(err)err.textContent=''}
  function validate(){
@@ -65,7 +66,7 @@ function gfStart(config,send,requested,preview=false){
  form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;
    if(!send){say('offline');return}
-   if(f._gotcha.value){say('blocked');return}
+   if(f.botcheck.value){say('blocked');return}
    if(!validate())return;
    const game=selected(),kind=f.kind.value,txt=el=>el.value.trim();
    const payload={subject:'[GRIMFORGE]['+game.tag+']['+kind+']',videojuego:game.title[0],categoria:config.categories[kind][0]};
@@ -73,7 +74,7 @@ function gfStart(config,send,requested,preview=false){
    if(!game.general&&txt(f.version))payload.version=txt(f.version);
    if(txt(f.alias))payload.jugador=txt(f.alias);
    if(txt(f.email))payload.email=txt(f.email);
-   payload.message=txt(f.description);payload.idioma=lang;payload.privacidad='Leída';payload._gotcha='';
+   payload.message=txt(f.description);payload.idioma=lang;payload.privacidad='Leída';
    const signature=JSON.stringify(payload);
    if(accepted===signature){say('duplicate');return}
    if(Date.now()<retry){say('wait');return}
@@ -82,7 +83,7 @@ function gfStart(config,send,requested,preview=false){
    try{outcome=await send(payload)}catch{outcome='network'}
    busy=false;by('formFields').disabled=false;form.removeAttribute('aria-busy');button.innerHTML=original;
    if(outcome==='ok'){accepted=signature;button.disabled=true}
-   if(!preview)retry=Date.now()+(outcome==='limit'?60000:2500);
+   retry=Date.now()+(outcome==='limit'?60000:2500);
    say(outcome);status.focus()
  };
 }

@@ -7,7 +7,7 @@
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 20px}
 .fields [hidden]{display:none}
 .full{grid-column:1/-1}
-.fields label,.simulation label{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.fields label{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px}
 .fields label span{color:#c1bbcf;font-weight:400;font-size:13px}
 .feedback-page :is(input:not([type=checkbox]),select,textarea){width:100%;background:#090911;color:white;border:1px solid #625b76;border-radius:8px;min-height:48px;font:inherit;padding:10px 12px;display:block}
 .feedback-page textarea{resize:vertical;min-height:133px}
@@ -31,16 +31,12 @@
 .trap{position:absolute;left:-9999px;width:1px;overflow:hidden;height:1px}
 .feedback-page .cta:disabled,.feedback-page fieldset:disabled button{opacity:.65;cursor:default;transform:none}
 .feedback-page .cta{min-width:190px}
-.simulation{padding:14px 17px;border-radius:9px;border:1px dashed #9772be;background:#241833;margin:0 0 18px;display:flex;align-items:center;gap:16px}
-.simulation label{margin:0;flex:1}
-.feedback-page .simulation select{width:42%;min-height:42px}
 .feedback-page .backup{font-size:16px;line-height:1.65}
 .feedback-page h2.secondary{font-size:23px;margin-top:30px}
 @media(max-width:620px){
 .fields{grid-template-columns:minmax(0,1fr);gap:17px}
 .feedback-page{padding-block:35px 58px}
-.feedback-page .cta,.feedback-page .simulation select{width:100%}
-.simulation{display:block}.simulation label{margin-bottom:10px}
+.feedback-page .cta{width:100%}
 }
 
 #feedback>#result:first-child{padding:0 0 20px;font-size:16px}
