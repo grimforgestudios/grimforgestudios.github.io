@@ -29,8 +29,3 @@ document.querySelectorAll(".photo").forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.met
 $('dialog .prev').onclick=()=>show(at-1);$('dialog .next').onclick=()=>show(at+1);$('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
-if($('#copy'))$('#copy').onclick=async()=>{
- const es=document.documentElement.lang==='es',pre=$('#template');
- try{await navigator.clipboard.writeText(pre.innerText);$('#copied').textContent=es?'Plantilla copiada.':'Template copied.'}
- catch{const range=document.createRange();range.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#copied').textContent=es?'Usa la opción Copiar con el texto seleccionado.':'Use Copy on the selected text.'}
-};

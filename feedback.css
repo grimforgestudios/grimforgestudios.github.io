@@ -1,0 +1,46 @@
+
+.feedback-page{padding-block:58px 85px;width:min(89%,820px)}
+.feedback-page h1{font-size:clamp(36px,4vw,54px);margin-bottom:14px}
+.feedback-page .stand{margin:0 0 25px}
+#feedback{border:1px solid #ffffff22;border-radius:16px;background:#11101be8;padding:clamp(17px,3vw,32px)}
+#formFields{padding:0;border:0;margin:0;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 20px}
+.fields [hidden]{display:none}
+.full{grid-column:1/-1}
+.fields label,.simulation label{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.fields label span{color:#c1bbcf;font-weight:400;font-size:13px}
+.feedback-page :is(input:not([type=checkbox]),select,textarea){width:100%;background:#090911;color:white;border:1px solid #625b76;border-radius:8px;min-height:48px;font:inherit;padding:10px 12px;display:block}
+.feedback-page textarea{resize:vertical;min-height:133px}
+.feedback-page :is(input,textarea,select,summary):focus-visible{outline:2px solid #ceafff;outline-offset:3px}
+.feedback-page :is(input,select,textarea)[aria-invalid]{border-color:#ffacb9;outline-color:#ffacb9}
+.fields small,.feedback-page .micro,.feedback-page #result{font-size:14px;line-height:1.5;color:#c5bfd5;display:block;margin:6px 0 0}
+.fields small:empty,.feedback-page #result:empty{display:none}
+.fields small[id$=Error],.feedback-page #result{color:#ffc1cb}
+#result[data-state=ok]{color:#9cecd8}
+#result[data-state=pending],#result[data-state=offline]{color:#d6befc}
+.feedback-page #result:not(:empty){padding:13px 0 0;outline:none}
+.fields .read label{display:flex;align-items:center;gap:12px;margin:0;padding-block:5px;font-weight:400;cursor:pointer}
+.fields input[type=checkbox]{flex:none;accent-color:#c4a0fc;width:21px;height:21px;margin:0}
+.fields summary{font-size:15px;color:#d3b5ff;cursor:pointer;min-height:36px}
+.fields details[open]{margin:0 0 14px}
+.terms{background:#0a0a11;border:1px solid var(--line);padding:16px;border-radius:9px;max-height:42vh;overflow:auto}
+.terms h2{font-size:20px;margin:20px 0 10px}
+.terms p{font-size:15px}
+.fields #hint{margin:0 0 9px}
+#count{text-align:right}
+.trap{position:absolute;left:-9999px;width:1px;overflow:hidden;height:1px}
+.feedback-page .cta:disabled,.feedback-page fieldset:disabled button{opacity:.65;cursor:default;transform:none}
+.feedback-page .cta{min-width:190px}
+.simulation{padding:14px 17px;border-radius:9px;border:1px dashed #9772be;background:#241833;margin:0 0 18px;display:flex;align-items:center;gap:16px}
+.simulation label{margin:0;flex:1}
+.feedback-page .simulation select{width:42%;min-height:42px}
+.feedback-page .backup{font-size:16px;line-height:1.65}
+.feedback-page h2.secondary{font-size:23px;margin-top:30px}
+@media(max-width:620px){
+.fields{grid-template-columns:minmax(0,1fr);gap:17px}
+.feedback-page{padding-block:35px 58px}
+.feedback-page .cta,.feedback-page .simulation select{width:100%}
+.simulation{display:block}.simulation label{margin-bottom:10px}
+}
+
+#feedback>#result:first-child{padding:0 0 20px;font-size:16px}
