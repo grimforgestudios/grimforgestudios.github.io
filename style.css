@@ -138,3 +138,15 @@ body:has(dialog[open]){overflow:hidden}
 .intro,.cols,.intro>*,.cols>*,.steps>*{min-width:0}
 
 .copy a{overflow-wrap:anywhere}.copy h2{overflow-wrap:anywhere}
+
+/* Compact spacing for the fifth menu link above the mobile breakpoint. */
+@media (min-width:851px) and (max-width:980px) {
+  .top nav:has(> a:nth-child(5)) {
+    gap:clamp(12px, 14vw - 108px, 3vw);
+    font-size:14px;
+  }
+  .top nav:has(> a:nth-child(5)) + .lang {
+    margin-left:clamp(12px, 14vw - 108px, 3vw);
+    padding-left:clamp(12px, 14vw - 108px, 3vw);
+  }
+}

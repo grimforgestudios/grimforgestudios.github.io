@@ -1,0 +1,119 @@
+/* Anomatter: Abyss — only the game pages load these rules. */
+.abyss-name {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.dive {
+  --sea: #5ee4d6;
+  --gutter: max(7%, (100% - 1260px) / 2);
+  --gap: clamp(12px, 1.45vw, 24px);
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0,1fr) minmax(0,1.63fr) minmax(0,1fr) var(--gutter);
+  grid-template-areas:
+    "cover cover cover cover cover"
+    ". steps steps steps ."
+    ". name name name ."
+    ". squid medusa wreck ."
+    ". squid coral wreck .";
+  padding-bottom: clamp(44px, 6vw, 90px);
+  isolation: isolate;
+}
+.dive .photo { min-width: 0; min-height: 0 }
+.dive .photo img { height: 100%; object-fit: cover }
+.dive .fumarolas {
+  grid-area: cover; border-radius: 0; width: min(100%,1774px); justify-self: center;
+  aspect-ratio: 2; background: none;
+}
+.dive .fumarolas img { mask-image: linear-gradient(#000 73%, transparent) }
+.dive .fumarolas::after {
+  border: 0;
+  background: linear-gradient(90deg, #010c1fe0 0%, #02112570 24%,transparent 43%) left bottom/100% 59% no-repeat;
+  mask-image: linear-gradient(transparent 41%,#000 57%,#000 76%,transparent 100%);
+}
+.dive .fumarolas span { bottom: 9%; right: 5%; z-index: 1 }
+.dive .fumarolas:hover img, .dive .encuentro:hover img { transform: none }
+.dive .photo:focus-visible { outline-offset: -3px }
+.briefing {
+  grid-area: cover; z-index: 1; justify-self: start; align-self: start;
+  margin: min(20.8vw,369px) 0 0 max(4.55%,calc((100% - 1614px) / 2));
+  width: min(31%,485px); color: var(--sea);
+}
+.briefing .eyebrow { color: inherit; margin-bottom: clamp(10px,1vw,17px) }
+.briefing .dot::before { background: currentColor; box-shadow: 0 0 12px #2eddd7a8 }
+.briefing p { font-size: clamp(17px,1.42vw,23px); line-height: 1.5; color:#f0f6ff; text-wrap:pretty }
+.briefing .cta { background: var(--sea); color: #051822; margin-top: clamp(20px,2.05vw,32px) }
+.briefing .cta:hover { background:#9df8ea }
+.mission { grid-area: steps; padding: clamp(26px,3.4vw,54px) 0 clamp(45px,5.6vw,84px) }
+.dive-steps { display:grid; grid-template-columns: repeat(3,1fr); gap:clamp(25px,4.1vw,68px); margin-top:34px }
+.dive-steps h3 { display:flex; gap:13px; align-items:center; margin:0 0 13px; font-size:clamp(20px,1.67vw,26px) }
+.dive-steps svg { color:var(--sea); width:1.05em; height:1.05em; flex:none }
+.dive-steps p { font-size:clamp(16px,1.2vw,18px) }
+.art-heading { grid-area:name; border-top:1px solid var(--line); padding:clamp(36px,4vw,62px) 0 28px }
+.encuentro { grid-area:squid; margin-right:var(--gap) }
+.naufragio { grid-area:wreck; margin-left:var(--gap) }
+.inmersion { grid-area:medusa; margin-bottom:var(--gap); aspect-ratio:2 }
+.bioluminiscencia { grid-area:coral; aspect-ratio:1672/941 }
+.inmersion, .bioluminiscencia { width:100% }
+.dive :is(.encuentro,.naufragio) img { position:absolute; inset:0; }
+@media (min-width:1775px) {
+  .dive .fumarolas { mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent) }
+}
+@media (max-width:1050px) {
+  .dive { --gutter: 5% }
+  .briefing { width:34% }
+  .briefing p { font-size:16px }
+  .briefing .cta { padding:12px 18px; min-height:46px }
+}
+@media (min-width:601px) and (max-width:920px) {
+  .dive { grid-template-areas: "cover cover cover cover cover" ". lead lead lead ." ". steps steps steps ." ". name name name ." ". squid medusa wreck ." ". squid coral wreck ." }
+  .dive .fumarolas::after { background:none }
+  .briefing { grid-area:lead; margin:-5vw 0 0; width:100%; display:grid; grid-template-columns:1fr auto; column-gap:6%; align-items:center }
+  .briefing .eyebrow { grid-area:1/1 }
+  .briefing p { grid-area:2/1; font-size:18px }
+  .briefing .cta { grid-area:1/2/3; margin-top:0 }
+  .mission { padding-top:58px }
+}
+@media (max-width:800px) {
+  .dive-steps { grid-template-columns:1fr; margin-top:28px; gap:24px }
+  .dive-steps h3 { margin-bottom:6px }
+  .dive-steps p { margin-left:34px; max-width:60ch }
+  .dive .photo span { height:30px; width:30px; right:8px; bottom:8px }
+}
+@media (max-width:600px) {
+  .dive {
+    --gutter:6%;
+    grid-template-columns:var(--gutter) 1fr var(--gutter);
+    grid-template-areas: "squid squid squid" ". lead ." ". steps ." ". name ." ". cover ." ". medusa ." ". coral ." ". wreck .";
+  }
+  .dive .encuentro { width:100%; margin:0; border-radius:0; aspect-ratio:941/1672; background:none }
+  .dive .encuentro img { mask-image:linear-gradient(black 80%,transparent 95%) }
+  .dive .encuentro::after { border:0 }
+  .dive .encuentro span { bottom:19%; right:6% }
+  .briefing { grid-area:lead; width:100%; text-align:center; margin:-23vw auto 0; justify-self:center }
+  .briefing p { max-width:39ch; margin:auto; font-size:17px }
+  .briefing .eyebrow { justify-content:center; font-size:11px; margin-bottom:14px }
+  .briefing .cta { margin:21px auto 0 }
+  .mission { padding-top:54px }
+  .dive .fumarolas { margin-bottom:var(--gap); border-radius:12px }
+  .dive .fumarolas img { mask-image:none }
+  .dive .fumarolas::after { background:none; border:1px solid var(--line); mask-image:none }
+  .dive .naufragio { margin:var(--gap) 0 0; width:100%; aspect-ratio:941/1672 }
+  .art-heading { padding-bottom:20px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dive .photo:hover img, .briefing .cta:hover {transform:none}
+}
+@media (max-width:600px) {
+  .dive { reading-flow: grid-rows }
+}
+/* Full photographs use their native proportions in the shared viewer. */
+.abyss .light img {
+  width:auto; height:auto; max-height:83dvh; max-width:min(61vw,1300px);
+  min-width:0; object-fit:contain;
+}
+@media (min-width:721px) {
+  .abyss .light > div { width:clamp(195px,24vw,290px); flex:none }
+}
+@media (max-width:720px) {
+  .abyss .light img { max-width:100%; max-height:58dvh }
+}

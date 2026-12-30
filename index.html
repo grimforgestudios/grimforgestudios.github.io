@@ -1,15 +1,85 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRIMFORGE STUDIOS · ANOMATTER: ORBIT</title><meta name="description" content="GRIMFORGE STUDIOS · ANOMATTER: ORBIT · Próximamente en Android"><meta name="theme-color" content="#09080d"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRIMFORGE STUDIOS · ANOMATTER: ORBIT</title><meta name="description" content="GRIMFORGE STUDIOS · ANOMATTER: ORBIT · Próximamente en Android"><meta name="theme-color" content="#09080d"><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64x64.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><style>
+#abyss {
+  --accent:#5ee4d6;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#020f20;
+  border-top:1px solid var(--line);
+}
+#abyss .ocean {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  width:min(100%,1774px);
+  margin-inline:auto;
+  mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);
+}
+#abyss .ocean img {
+  width:100%; height:100%; object-fit:cover; object-position:50% 37%;
+  mask-image:linear-gradient(90deg,transparent 1%,#000 54%);
+}
+#abyss .lead { width:45%; min-height:clamp(465px,45vw,795px) }
+#abyss h2 { width:100%; margin:2px 0 25px -2.8% }
+#abyss .dot::before { background:currentColor;box-shadow:0 0 13px #32e4cc88 }
+#abyss .cta { background:var(--accent);color:#051822 }
+#abyss .cta:hover { background:#9df8ea }
+#abyss .lead p { color:#dae7f3 }
+#abyss .actions { gap:clamp(16px,2vw,32px) }
+@media(min-width:1775px) {
+  #abyss .ocean img { mask-image:linear-gradient(90deg,transparent,#000 54%,#000 94%,transparent) }
+}
+@media(min-width:721px) and (max-width:1050px) {
+  #abyss .lead { padding:40px 0; min-height:clamp(410px,49vw,500px) }
+  #abyss .ocean img { object-position:54% 50% }
+  #abyss .actions { gap:8px 16px; margin-top:20px }
+  #abyss .eyebrow { margin-bottom:14px }
+  #abyss h2 { margin-bottom:18px }
+}
+@media(max-width:720px) {
+  #abyss { background:linear-gradient(#021122,#021628 50%,#09090f) }
+  #abyss .ocean {
+    height:min(84vw,438px); inset:0 0 auto;
+    mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent);
+  }
+  #abyss .ocean img {
+    margin:auto; max-width:610px; object-position:99% 50%;
+    mask-image:linear-gradient(90deg, transparent,black 10%,black 95%,transparent);
+  }
+  #abyss .lead { width:100%; min-height:0; padding:min(82vw,427px) 0 48px }
+  #abyss h2 { width:min(100%,445px); margin:0 0 16px }
+  #abyss .eyebrow { font-size:10px }
+  #abyss .lead p { max-width:40ch }
+  #abyss .actions { gap:10px 18px }
+  #abyss .actions .plain { display:flex }
+}
+@media(max-width:440px) {
+  #abyss .actions { flex-direction:column; gap:5px }
+}
+</style></head>
 <body class="index"><a class="skip" href="#main">Saltar al contenido</a>
-<header><div class="wrap top"><a class="brand" href="index.html" aria-label="Grimforge Studios · Inicio"><img width="1200" height="400" src="assets/studio.webp" alt="Grimforge Studios"></a><nav id="nav" aria-label="Principal"><a href="index.html" aria-current="page">Inicio</a><a href="orbit.html">Anomatter: Orbit</a><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a></nav>
+<header><div class="wrap top"><a class="brand" href="index.html" aria-label="Grimforge Studios · Inicio"><img width="1200" height="400" src="assets/studio.webp" alt="Grimforge Studios"></a><nav id="nav" aria-label="Principal"><a href="index.html" aria-current="page">Inicio</a><a href="orbit.html">Anomatter: Orbit</a><a href="abyss.html">Anomatter: Abyss</a><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a></nav>
 <a class="lang" href="index-en.html" hreflang="en" lang="en" aria-label="View in English"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20"/></svg>EN</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header>
 <main id="main"><section class="hero"><div class="sky"><img src="assets/collector.webp" width="1440" height="1094" alt="Nave recolectora en la pantalla de inicio" fetchpriority="high"></div>
- <div class="wrap"><div class="lead"><div class="eyebrow dot">Próximamente en Android</div><h1><img class="logo" alt="ANOMATTER: ORBIT" width="2400" height="606" src="assets/orbit.webp"></h1>
+ <div class="wrap"><div class="lead"><div class="eyebrow dot">Próximamente para móviles</div><h1><img class="logo" alt="ANOMATTER: ORBIT" width="2400" height="606" src="assets/orbit.webp"></h1>
  <p>Pilota una nave recolectora, domina las anomalías gravitacionales y convierte la chatarra espacial en tecnología.</p>
  <div class="actions"><a class="cta" href="orbit.html">Explorar el juego <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="plain" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l6-6 6 6m-2-2 3-3 5 5M15 8h1"/></svg>Ver capturas</a></div></div></div></section>
  <section id="gallery" class="wrap gallery"><div class="bar"><h2>Capturas del juego</h2><div class="arrows"><button type="button" aria-label="Capturas anteriores" class="circle prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-label="Capturas siguientes" class="circle next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
  <div class="rail"><a class="photo" href="assets/orbita.webp" data-title="Órbita de chatarra" data-desc="La recolectora lleva 48 piezas entre los restos de una nave y una estación." aria-label="Ampliar · Órbita de chatarra"><img src="assets/orbita-s.webp" alt="La recolectora lleva 48 piezas entre los restos de una nave y una estación." loading="lazy" width="760" height="475"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a class="photo" href="assets/biologia.webp" data-title="Materia viva" data-desc="Sobre el planeta azul, una anomalía reúne muestras en la Frontera alienígena." aria-label="Ampliar · Materia viva"><img src="assets/biologia-s.webp" alt="Sobre el planeta azul, una anomalía reúne muestras en la Frontera alienígena." loading="lazy" width="760" height="475"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a class="photo" href="assets/ambar.webp" data-title="Nebulosa Ámbar" data-desc="Fragmentos minerales y una masa gravitacional junto a la nodriza." aria-label="Ampliar · Nebulosa Ámbar"><img src="assets/ambar-s.webp" alt="Fragmentos minerales y una masa gravitacional junto a la nodriza." loading="lazy" width="760" height="475"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a class="photo" href="assets/empuje.webp" data-title="Empuje gravitacional" data-desc="La nave empuja hacia la bahía una anomalía que arrastra 46 piezas." aria-label="Ampliar · Empuje gravitacional"><img src="assets/empuje-s.webp" alt="La nave empuja hacia la bahía una anomalía que arrastra 46 piezas." loading="lazy" width="760" height="475"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a class="photo" href="assets/hangar.webp" data-title="Hangar de mantenimiento" data-desc="La recolectora en su plataforma, rodeada por cuatro brazos de mantenimiento." aria-label="Ampliar · Hangar de mantenimiento"><img src="assets/hangar-s.webp" alt="La recolectora en su plataforma, rodeada por cuatro brazos de mantenimiento." loading="lazy" width="760" height="475"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><a class="photo" href="assets/frontera.webp" data-title="Frontera alienígena" data-desc="La recolectora se acerca a una anomalía entre muestras biológicas." aria-label="Ampliar · Frontera alienígena"><img src="assets/frontera-s.webp" alt="La recolectora se acerca a una anomalía entre muestras biológicas." loading="lazy" width="760" height="475"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a></div>
  <div class="below"><p>Capturas de Unity Game View · Versión en desarrollo</p><div class="track"><b></b></div></div></section>
+ <section id="abyss" aria-labelledby="abyss-title">
+   <div class="ocean"><img src="assets/abyss/inmersion.webp" alt="" width="1774" height="887" loading="lazy" decoding="async"></div>
+   <div class="wrap"><div class="lead">
+    <div class="eyebrow dot">Próximamente para móviles</div>
+    <h2 id="abyss-title"><img class="logo" width="2400" height="606" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAwIiBoZWlnaHQ9IjYwNiIgdmlld0JveD0iMCAwIDI0MDAgNjA2Ij4KPHRpdGxlPkFOT01BVFRFUjogQUJZU1M8L3RpdGxlPgo8ZyBpZD0iRnJhbmNoaXNlIiB0cmFuc2Zvcm09Im1hdHJpeCgyLjI0MzI3IDAgMCAyLjI0MzI3IDc1IDg0LjgzNjQ5KSI+PGcgaWQ9IkFub21hdHRlciIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSAwIDApIj48ZyBpZD0iVHlwZTBBIiB0cmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAxIDAgMCkiPjxwYXRoIGQ9Ik0xIDEwMEw0OCAwSDUyTDk5IDEwME0yMSA2Mkg3OSIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+CjxnIGlkPSJUeXBlMU4iIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgMTI2IDApIj48cGF0aCBkPSJNMCAxMDBWMEw4NCAxMDBWMCIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+CjxnIGlkPSJUeXBlMk8iIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgMjQxIDApIj48cGF0aCBkPSJNOTcgMzVBNTAgNTAgMCAwIDAgMCA1MFEwIDYyIDQgNjlNMTAgODBBNTAgNTAgMCAwIDAgMTAwIDQ5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0tMTUgODVDMTQgNzIgNzcgNDAgMTE2IDEyQzg4IDQyIDE5IDgwIC0xNSA4NVoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzE1QkNBQiIvPjxwYXRoIGQ9Ik00NCA1MGE5IDkgMCAxIDAgMTggMGE5IDkgMCAxIDAgLTE4IDBaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiMxNUJDQUIiLz48cGF0aCBkPSJNMTAwLjUgN2E0LjUgNC41IDAgMSAwIDkgMGE0LjUgNC41IDAgMSAwIC05IDBaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiMxNUJDQUIiLz48cGF0aCBkPSJNOTEuMyAtMmEyLjcgMi43IDAgMSAwIDUuNCAwYTIuNyAyLjcgMCAxIDAgLTUuNCAwWiIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSIjMTVCQ0FCIi8+PHBhdGggZD0iTS04LjQgOTRhMy40IDMuNCAwIDEgMCA2LjggMGEzLjQgMy40IDAgMSAwIC02LjggMFoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzE1QkNBQiIvPjwvZz4KPGcgaWQ9IlR5cGUzTSIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSAzNzIgMCkiPjxwYXRoIGQ9Ik0wIDEwMFYwTDU2IDc2TDExMiAwVjEwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+CjxnIGlkPSJUeXBlNEEiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgNTA0IDApIj48cGF0aCBkPSJNMSAxMDBMNDggMEg1Mkw5OSAxMDBNMjEgNjJINzkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPgo8ZyBpZD0iVHlwZTVUIiB0cmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAxIDYxMyAwKSI+PHBhdGggZD0iTTAgMEg4NE00MiAwVjEwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+CjxnIGlkPSJUeXBlNlQiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgNzEzIDApIj48cGF0aCBkPSJNMCAwSDg0TTQyIDBWMTAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz4KPGcgaWQ9IlR5cGU3RSIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSA4MjAgMCkiPjxwYXRoIGQ9Ik03NCAwSDBWMTAwSDc0TTAgNDlINjEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPgo8ZyBpZD0iVHlwZThSIiB0cmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAxIDkyMCAwKSI+PHBhdGggZD0iTTAgMTAwVjBINDhDOTEgMCA5MSA1OCA0OCA1OEgwTTQ2IDU4TDgzIDEwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+CjwvZz4KPC9nPgo8ZyBpZD0iRWRpdGlvbiIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zOSAwIDAgMS4zOSA3NDIuNjkgMzkxKSI+PHBhdGggZD0iTS0zIDMxYTkgOSAwIDEgMCAxOCAwYTkgOSAwIDEgMCAtMTggMFoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzE1QkNBQiIvPjxwYXRoIGQ9Ik0tMyA3M2E5IDkgMCAxIDAgMTggMGE5IDkgMCAxIDAgLTE4IDBaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiMxNUJDQUIiLz48ZyBpZD0iU3VidGl0bGUiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgNTggMCkiPjxnIGlkPSJTdWIwQSIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSAwIDApIj48cGF0aCBkPSJNMSAxMDBMNDggMEg1Mkw5OSAxMDBNMjggNjdINzIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTVCQ0FCIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPgo8ZyBpZD0iU3ViMUIiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgMTQyIDApIj48cGF0aCBkPSJNMCAwSDQ3Qzg1IDAgODUgNDggNDcgNDhIMFpNMCA0OEg0OUM5MSA0OCA5MSAxMDAgNDkgMTAwSDBaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE1QkNBQiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz4KPGcgaWQ9IlN1YjJZIiB0cmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAxIDI2NCAwKSI+PHBhdGggZD0iTTAgMEw0NiA1M0w5MiAwTTQ2IDUzVjEwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNUJDQUIiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+CjxnIGlkPSJTdWIzUyIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSAzOTggMCkiPjxwYXRoIGQ9Ik03NiAxMkM2MCAtNiA0IC02IDQgMjNDNCA1NSA3NiAzOSA3NiA3NUM3NiAxMDYgMTkgMTA3IDEgODciIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTVCQ0FCIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPgo8ZyBpZD0iU3ViNFMiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgNTIwIDApIj48cGF0aCBkPSJNNzYgMTJDNjAgLTYgNCAtNiA0IDIzQzQgNTUgNzYgMzkgNzYgNzVDNzYgMTA2IDE5IDEwNyAxIDg3IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE1QkNBQiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz4KPC9nPgo8L2c+CjxwYXRoIGQ9Ik01MTIuNjkgNDYxaDE1OE0xNzI5LjMxIDQ2MWgxNTgiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTVCQ0FCIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K" alt="Anomatter: Abyss"></h2>
+    <p>Pilota un robot submarino junto a Scrapy. Explora naufragios y recoge muestras de organismos que viven donde no llega la luz del sol.</p>
+    <div class="actions">
+     <a class="cta" href="abyss.html" aria-label="Explorar el juego · Anomatter: Abyss">Explorar el juego <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+     <a class="plain" href="abyss.html#gallery" aria-label="Ver arte conceptual · Anomatter: Abyss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l6-6 6 6m-2-2 3-3 5 5M15 8h1"/></svg>Ver arte conceptual</a>
+    </div>
+   </div></div>
+  </section>
  <section class="studio" id="studio"><div class="wrap"><div><div class="eyebrow">El estudio</div><h2>Grimforge Studios</h2><p>Somos un estudio independiente de videojuegos formado por un único desarrollador. En nuestro primer título, ANOMATTER: ORBIT, la curiosidad tiene recompensa.</p></div><div class="seal"><img width="1200" height="400" src="assets/studio.webp" alt="Grimforge Studios"></div></div></section></main>
-<footer><div class="wrap"><small>© 2026 GRIMFORGE STUDIOS</small><nav aria-label="Pie de página"><a href="index.html" aria-current="page">Inicio</a><a href="orbit.html">Anomatter: Orbit</a><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a></nav></div></footer>
+<footer><div class="wrap"><small>© 2026 GRIMFORGE STUDIOS</small><nav aria-label="Pie de página"><a href="index.html" aria-current="page">Inicio</a><a href="orbit.html">Anomatter: Orbit</a><a href="abyss.html">Anomatter: Abyss</a><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a></nav></div></footer>
 <dialog aria-labelledby="caption"><div class="light"><button type="button" aria-label="Cerrar" class="circle close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""><div><div aria-live="polite"><h2 id="caption"></h2><p></p></div><div class="arrows"><button type="button" aria-label="Anterior" class="circle prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span></span><button type="button" aria-label="Siguiente" class="circle next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div></dialog></body></html>
